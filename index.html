@@ -2,351 +2,220 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAMA MONEY MAKER</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAMA MONEY MAKER V3</title>
 <style>
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f1f5f9;
-  color:#172033;
-}
-
-header {
-  background:linear-gradient(135deg,#064e3b,#087f5b);
-  color:white;
-  padding:25px 20px;
-  border-radius:0 0 25px 25px;
-}
-
-header h1 { margin:0 0 8px; }
-header p { margin:0; color:#d1fae5; }
-
-main {
-  max-width:600px;
-  margin:auto;
-  padding:18px;
-}
-
-.card {
-  background:white;
-  padding:20px;
-  margin:15px 0;
-  border-radius:17px;
-  box-shadow:0 3px 12px #0000000c;
-}
-
-.balance {
-  background:#075e45;
-  color:white;
-}
-
-.balance p { color:#d1fae5; }
-
-.amount {
-  font-size:35px;
-  font-weight:bold;
-}
-
-h2 { font-size:20px; }
-
-.task {
-  border:1px solid #e2e8f0;
-  padding:15px;
-  margin:12px 0;
-  border-radius:13px;
-}
-
-.task p { color:#64748b; }
-
-button {
-  background:#087f5b;
-  color:white;
-  border:0;
-  padding:12px 17px;
-  border-radius:9px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-button:disabled {
-  background:#94a3b8;
-}
-
-nav {
-  display:flex;
-  gap:7px;
-  overflow-x:auto;
-  padding:10px 0;
-}
-
-nav button {
-  white-space:nowrap;
-}
-
-nav button.active {
-  background:#064e3b;
-}
-
-.page { display:none; }
-.page.active { display:block; }
-
-.history {
-  padding:12px;
-  border-bottom:1px solid #eee;
-}
-
-.notice {
-  color:#64748b;
-  font-size:12px;
-  line-height:1.6;
-}
-
-footer {
-  text-align:center;
-  padding:20px;
-  color:#64748b;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#172033}
+header{background:#075e45;color:white;padding:24px;border-radius:0 0 22px 22px}
+main{max-width:600px;margin:auto;padding:16px}
+.card{background:white;padding:19px;border-radius:15px;margin:14px 0}
+.balance{background:#075e45;color:white}
+.amount{font-size:34px;font-weight:bold}
+button{background:#087f5b;color:white;border:0;padding:12px 16px;border-radius:9px;font-weight:bold;margin:4px}
+input{width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+nav{display:flex;overflow-x:auto;gap:5px;margin:15px 0}
+nav button{white-space:nowrap}
+.page{display:none}
+.page.active{display:block}
+.task{background:white;padding:15px;margin:12px 0;border-radius:12px}
+.notice{font-size:12px;color:#64748b;line-height:1.6}
+#app{display:none}
+#register{max-width:450px;margin:30px auto;padding:20px}
+footer{text-align:center;padding:20px;color:#64748b}
 </style>
 </head>
-
 <body>
 
 <header>
-<h1>💚 RAMA MONEY MAKER</h1>
+<h2>💚 RAMA MONEY MAKER</h2>
 <p>Discover tasks. Build your opportunities.</p>
 </header>
 
+<section id="register">
+<div class="card">
+<h2>Welcome to RAMA! 👋</h2>
+<p>Create your demo profile to explore the app.</p>
+<input id="nickname" placeholder="Enter a nickname" maxlength="25">
+<button onclick="register()">Create Profile</button>
+<p class="notice">Demo profile only. Do not enter passwords or financial information.</p>
+</div>
+</section>
+
+<div id="app">
 <main>
 
+<div class="card">
+Welcome, <strong id="username"></strong>!
+<button onclick="logout()">Logout</button>
+</div>
+
 <nav>
-<button class="active" onclick="showPage('home',this)">🏠 Home</button>
-<button onclick="showPage('tasks',this)">📋 Tasks</button>
-<button onclick="showPage('flight',this)">✈️ Airplane</button>
-<button onclick="showPage('history',this)">📊 History</button>
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('tasks')">📋 Tasks</button>
+<button onclick="show('flight')">✈️ Airplane</button>
+<button onclick="show('history')">📊 History</button>
+<button onclick="show('profile')">👤 Profile</button>
 </nav>
 
 <section id="home" class="page active">
-
 <div class="card balance">
 <p>YOUR DEMO BALANCE</p>
 <div class="amount" id="balance">0 points</div>
 <p id="completed">0 tasks completed</p>
 </div>
-
 <div class="card">
-<h2>Welcome to RAMA! 👋</h2>
-<p>Explore practice activities and collect virtual points.</p>
-<button onclick="showPage('tasks')">Explore Tasks</button>
+<h2>Welcome to your dashboard!</h2>
+<p>Explore activities and collect virtual points.</p>
+<button onclick="show('tasks')">Explore Tasks</button>
 </div>
-
-<div class="card">
-<h2>🏆 Your Progress</h2>
-<p id="progress">Keep learning and exploring!</p>
-</div>
-
 </section>
 
 <section id="tasks" class="page">
-<h2>📋 Available Tasks</h2>
+<h2>Available Tasks</h2>
 <div id="taskList"></div>
 </section>
 
 <section id="flight" class="page">
-
 <div class="card">
 <h2>✈️ RAMA AIRPLANE</h2>
-<p>A simple airplane practice game.</p>
 <h1>🛩️</h1>
 <p id="flightMessage">Ready for takeoff?</p>
-<button id="flightButton" onclick="fly()">Start Flight</button>
-<p>Each completed flight earns 5 virtual points.</p>
+<button onclick="fly()">Start Flight</button>
+<p>Earn 5 virtual points per practice flight.</p>
 </div>
-
 </section>
 
 <section id="history" class="page">
-<h2>📊 Activity History</h2>
-<div class="card" id="historyList">
-No activities yet.
+<h2>Activity History</h2>
+<div class="card" id="historyList">No activities yet.</div>
+</section>
+
+<section id="profile" class="page">
+<div class="card">
+<h2>👤 My Profile</h2>
+<p>Nickname: <strong id="profileName"></strong></p>
+<p>Demo points: <strong id="profileBalance"></strong></p>
+<p id="profileTasks"></p>
 </div>
 </section>
 
 <p class="notice">
 DEMO VERSION: All points are virtual and have no cash value.
-There are no cash deposits or withdrawals. Real earning
-opportunities would require verified partners, appropriate
-safeguards and secure payment arrangements before launch.
 </p>
-
 </main>
+</div>
 
 <footer>© 2026 RAMA MONEY MAKER</footer>
 
 <script>
-
-const tasks = [
-{
-title:"Explore the app",
-description:"Learn how RAMA MONEY MAKER works.",
-reward:10
-},
-{
-title:"Practice knowledge quiz",
-description:"Improve your general knowledge.",
-reward:20
-},
-{
-title:"Online safety",
-description:"Learn how to identify online scams.",
-reward:15
-},
-{
-title:"Learn about business",
-description:"Discover basic business skills.",
-reward:25
-},
-{
-title:"Creative thinking",
-description:"Practice solving everyday problems.",
-reward:20
-}
+const tasks=[
+{title:"Explore the app",description:"Learn how RAMA works.",reward:10},
+{title:"Practice knowledge quiz",description:"Try a knowledge activity.",reward:20},
+{title:"Online safety",description:"Learn about avoiding scams.",reward:15},
+{title:"Learn about business",description:"Discover business skills.",reward:25},
+{title:"Creative thinking",description:"Practice problem solving.",reward:20}
 ];
 
-let balance = Number(localStorage.getItem("ramaBalance")) || 0;
+let user=localStorage.getItem("ramaUser");
+let balance=Number(localStorage.getItem("ramaBalance"))||0;
+let completed=JSON.parse(localStorage.getItem("ramaCompleted")||"[]");
+let history=JSON.parse(localStorage.getItem("ramaHistory")||"[]");
 
-let completed = JSON.parse(
-localStorage.getItem("ramaCompleted") || "[]"
-);
-
-let history = JSON.parse(
-localStorage.getItem("ramaHistory") || "[]"
-);
-
-function saveData() {
+function save(){
 localStorage.setItem("ramaBalance",balance);
 localStorage.setItem("ramaCompleted",JSON.stringify(completed));
 localStorage.setItem("ramaHistory",JSON.stringify(history));
 }
 
-function updateDashboard() {
-document.getElementById("balance").textContent =
-balance + " points";
+function register(){
+let name=document.getElementById("nickname").value.trim();
+if(!name){alert("Please enter a nickname.");return;}
+user=name;
+localStorage.setItem("ramaUser",user);
+openApp();
+}
 
-document.getElementById("completed").textContent =
-completed.length + " tasks completed";
+function openApp(){
+document.getElementById("register").style.display="none";
+document.getElementById("app").style.display="block";
+document.getElementById("username").textContent=user;
+document.getElementById("profileName").textContent=user;
+renderTasks();
+update();
+}
 
-document.getElementById("progress").textContent =
-"Keep going! You have earned " + balance + " virtual points.";
+function logout(){
+document.getElementById("app").style.display="none";
+document.getElementById("register").style.display="block";
+document.getElementById("nickname").value="";
+}
 
+function show(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function update(){
+document.getElementById("balance").textContent=balance+" points";
+document.getElementById("completed").textContent=completed.length+" tasks completed";
+document.getElementById("profileBalance").textContent=balance+" virtual points";
+document.getElementById("profileTasks").textContent=completed.length+" tasks completed";
 renderHistory();
 }
 
-function showPage(id,button) {
-document.querySelectorAll(".page").forEach(page=>{
-page.classList.remove("active");
-});
-
-document.getElementById(id).classList.add("active");
-
-document.querySelectorAll("nav button").forEach(btn=>{
-btn.classList.remove("active");
-});
-
-if(button) button.classList.add("active");
-}
-
-function renderTasks() {
-const area = document.getElementById("taskList");
-area.innerHTML = "";
-
+function renderTasks(){
+let area=document.getElementById("taskList");
+area.innerHTML="";
 tasks.forEach((task,index)=>{
-const done = completed.includes(index);
-
-const card = document.createElement("div");
-card.className = "task";
-
-const title = document.createElement("h3");
-title.textContent = task.title;
-
-const description = document.createElement("p");
-description.textContent = task.description;
-
-const reward = document.createElement("p");
-reward.textContent = "Reward: " + task.reward + " virtual points";
-
-const button = document.createElement("button");
-button.textContent = done ? "Completed ✓" : "Complete Task";
-button.disabled = done;
-
-button.onclick = ()=>{
-completeTask(index);
-};
-
+let done=completed.includes(index);
+let card=document.createElement("div");
+card.className="task";
+let title=document.createElement("h3");
+title.textContent=task.title;
+let description=document.createElement("p");
+description.textContent=task.description;
+let reward=document.createElement("p");
+reward.textContent="Reward: "+task.reward+" virtual points";
+let button=document.createElement("button");
+button.textContent=done?"Completed ✓":"Complete Task";
+button.disabled=done;
+button.onclick=()=>completeTask(index);
 card.append(title,description,reward,button);
 area.appendChild(card);
 });
 }
 
-function completeTask(index) {
-if(completed.includes(index)) return;
-
+function completeTask(index){
+if(completed.includes(index))return;
 completed.push(index);
-balance += tasks[index].reward;
-
-history.unshift({
-name:tasks[index].title,
-points:tasks[index].reward
-});
-
-saveData();
-updateDashboard();
+balance+=tasks[index].reward;
+history.unshift({name:tasks[index].title,points:tasks[index].reward});
+save();
+update();
 renderTasks();
 }
 
-function renderHistory() {
-const area = document.getElementById("historyList");
-
-if(history.length === 0) {
-area.textContent = "No activities yet.";
-return;
+function fly(){
+balance+=5;
+history.unshift({name:"Practice airplane flight",points:5});
+save();
+update();
+document.getElementById("flightMessage").textContent="Flight completed! +5 virtual points.";
 }
 
-area.innerHTML = "";
-
+function renderHistory(){
+let area=document.getElementById("historyList");
+area.innerHTML="";
+if(history.length===0){area.textContent="No activities yet.";return;}
 history.forEach(item=>{
-const row = document.createElement("div");
-row.className = "history";
-row.textContent = item.name + " — +" + item.points + " points";
+let row=document.createElement("p");
+row.textContent=item.name+" — +"+item.points+" points";
 area.appendChild(row);
 });
 }
 
-function fly() {
-balance += 5;
-
-history.unshift({
-name:"Practice airplane flight",
-points:5
-});
-
-saveData();
-updateDashboard();
-
-document.getElementById("flightMessage").textContent =
-"✈️ Flight completed! You earned 5 virtual points.";
-
-document.getElementById("flightButton").textContent =
-"Fly Again";
-}
-
-renderTasks();
-updateDashboard();
-
+if(user){openApp();}
 </script>
-
 </body>
 </html>
